@@ -1,0 +1,66 @@
+<style>
+  .root {
+    flex-direction: column;
+    align-items: center;
+    padding: 30;
+    gap: 16;
+    background-color: rgba(2, 5, 20, 0.95);
+    border-radius: 16;
+    border-color: rgba(50, 100, 200, 0.4);
+    border-width: 2;
+    width: 420;
+  }
+  .title {
+    font-size: 36;
+    color: rgba(100, 200, 255, 1);
+  }
+  .subtitle {
+    font-size: 14;
+    color: rgba(120, 140, 180, 1);
+  }
+  .divider {
+    width: 350;
+    height: 1;
+    background-color: rgba(50, 100, 200, 0.3);
+  }
+  .btn {
+    padding: 14;
+    background-color: rgba(30, 60, 120, 0.5);
+    border-radius: 8;
+    width: 280;
+    align-items: center;
+    cursor: pointer;
+    border-color: rgba(60, 120, 200, 0.3);
+    border-width: 1;
+  }
+  .btn-text {
+    font-size: 18;
+    color: rgba(180, 220, 255, 1);
+  }
+  .stats {
+    font-size: 12;
+    color: rgba(100, 130, 170, 1);
+  }
+  .rank {
+    font-size: 16;
+    color: rgba(200, 180, 100, 1);
+  }
+</style>
+<Panel class="root">
+  <div class="title">NEON COSMOS</div>
+  <div class="subtitle">CONSTELLATION MAPPING ARCADE</div>
+  <div class="divider"></div>
+  <div class="rank" id="rank">Stargazer</div>
+  <div class="stats" id="high-score">HIGH SCORE: 0</div>
+  <div class="stats" id="lifetime-stats">0 constellations | 0 games</div>
+  <div class="divider"></div>
+  <div class="btn" id="btn-play">
+    <div class="btn-text">EXPLORE THE STARS</div>
+  </div>
+  <div class="btn" id="btn-settings">
+    <div class="btn-text">SETTINGS</div>
+  </div>
+  <div class="btn" id="btn-help">
+    <div class="btn-text">HOW TO PLAY</div>
+  </div>
+</Panel>

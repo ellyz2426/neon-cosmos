@@ -1,0 +1,72 @@
+<style>
+  .root {
+    flex-direction: column;
+    align-items: center;
+    padding: 24;
+    gap: 12;
+    background-color: rgba(2, 5, 20, 0.95);
+    border-radius: 14;
+    border-color: rgba(50, 100, 200, 0.4);
+    border-width: 2;
+    width: 400;
+  }
+  .title {
+    font-size: 24;
+    color: rgba(100, 200, 255, 1);
+  }
+  .divider {
+    width: 360;
+    height: 1;
+    background-color: rgba(50, 100, 200, 0.3);
+  }
+  .section-title {
+    font-size: 14;
+    color: rgba(200, 180, 100, 1);
+  }
+  .text {
+    font-size: 13;
+    color: rgba(170, 190, 220, 1);
+  }
+  .highlight {
+    font-size: 13;
+    color: rgba(100, 220, 255, 1);
+  }
+  .btn {
+    padding: 12;
+    background-color: rgba(30, 60, 120, 0.5);
+    border-radius: 8;
+    width: 200;
+    align-items: center;
+    cursor: pointer;
+    border-color: rgba(60, 120, 200, 0.3);
+    border-width: 1;
+  }
+  .btn-text {
+    font-size: 16;
+    color: rgba(180, 220, 255, 1);
+  }
+</style>
+<Panel class="root">
+  <div class="title">HOW TO PLAY</div>
+  <div class="divider"></div>
+  <div class="section-title">OBJECTIVE</div>
+  <div class="text">Trace constellation patterns by selecting stars in the correct order.</div>
+  <div class="divider"></div>
+  <div class="section-title">CONTROLS</div>
+  <div class="highlight">VR: Point controller at stars, press TRIGGER to select</div>
+  <div class="highlight">Browser: Click on glowing stars to connect them</div>
+  <div class="divider"></div>
+  <div class="section-title">SCORING</div>
+  <div class="text">Speed bonus for fast connections</div>
+  <div class="text">Combo multiplier for consecutive correct picks</div>
+  <div class="text">Perfect bonus for zero misses</div>
+  <div class="divider"></div>
+  <div class="section-title">TIPS</div>
+  <div class="text">Stars connected by an edge glow together</div>
+  <div class="text">Start from any star in the constellation</div>
+  <div class="text">Watch the timer - running out costs a life</div>
+  <div class="divider"></div>
+  <div class="btn" id="btn-back">
+    <div class="btn-text">BACK</div>
+  </div>
+</Panel>
