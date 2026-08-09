@@ -11,7 +11,21 @@ import {
   LineBasicMaterial,
   Line,
   Float32BufferAttribute,
+  CylinderGeometry,
 } from '@iwsdk/core';
+
+interface ScorePopup {
+  mesh: Mesh;
+  velocity: Vector3;
+  life: number;
+}
+
+interface BurstParticle {
+  mesh: Mesh;
+  velocity: Vector3;
+  life: number;
+  maxLife: number;
+}
 
 interface ConstellationDef {
   name: string;
@@ -229,6 +243,13 @@ export class GameSystem extends createSystem({}) {
   private canvasClickBound = false;
   private pendingClick = false;
   private lastSelectAction = false;
+  private scorePopups: ScorePopup[] = [];
+  private burstParticles: BurstParticle[] = [];
+  private popupGroup!: Group;
+  private burstGroup!: Group;
+  private crosshairMesh!: Mesh;
+  private crosshairGlow!: Mesh;
+  private pointingAtStar = false;
 
   init() {
     loadStats();
@@ -246,6 +267,36 @@ export class GameSystem extends createSystem({}) {
     this.scene.add(this.bgStarGroup);
 
     this.createBackgroundStars();
+
+    // Score popup container
+    this.popupGroup = new Group();
+    this.popupGroup.name = 'ScorePopups';
+    this.scene.add(this.popupGroup);
+
+    // Burst particle container
+    this.burstGroup = new Group();
+    this.burstGroup.name = 'BurstParticles';
+    this.scene.add(this.burstGroup);
+
+    // Crosshair/aim indicator
+    const crossGeo = new SphereGeometry(0.12, 12, 12);
+    const crossMat = new MeshBasicMaterial({
+      color: 0x44aaff,
+      transparent: true,
+      opacity: 0,
+    });
+    this.crosshairMesh = new Mesh(crossGeo, crossMat);
+    this.crosshairMesh.name = 'Crosshair';
+    this.scene.add(this.crosshairMesh);
+
+    const crossGlowGeo = new SphereGeometry(0.2, 12, 12);
+    const crossGlowMat = new MeshBasicMaterial({
+      color: 0x2266cc,
+      transparent: true,
+      opacity: 0,
+    });
+    this.crosshairGlow = new Mesh(crossGlowGeo, crossGlowMat);
+    this.scene.add(this.crosshairGlow);
 
     // Bind canvas click for browser mode
     const canvas = this.renderer.domElement;
@@ -474,6 +525,10 @@ export class GameSystem extends createSystem({}) {
       gameState.score += points;
       gameState.lifetimeScore += points;
 
+      // Visual effects
+      this.spawnScorePopup(star.worldPos, points);
+      this.spawnBurst(star.worldPos, 6, new Color(0.3, 0.7, 1.0));
+
       if (gameState.connectedEdges.length >= def.edges.length) {
         this.completeConstellation();
       }
@@ -501,6 +556,56 @@ export class GameSystem extends createSystem({}) {
     }
   }
 
+  private spawnScorePopup(position: Vector3, points: number) {
+    const geo = new SphereGeometry(0.15, 6, 6);
+    const hue = points > 50 ? 0.12 : 0.55; // gold for big, blue for small
+    const mat = new MeshBasicMaterial({
+      color: new Color().setHSL(hue, 0.8, 0.6),
+      transparent: true,
+      opacity: 0.9,
+    });
+    const mesh = new Mesh(geo, mat);
+    mesh.position.copy(position);
+    this.popupGroup.add(mesh);
+    this.scorePopups.push({
+      mesh,
+      velocity: new Vector3(
+        (Math.random() - 0.5) * 0.5,
+        1.5 + Math.random(),
+        (Math.random() - 0.5) * 0.5,
+      ),
+      life: 1.2,
+    });
+  }
+
+  private spawnBurst(position: Vector3, count: number, colorBase: Color) {
+    const geo = new SphereGeometry(0.06, 4, 4);
+    for (let i = 0; i < count; i++) {
+      const mat = new MeshBasicMaterial({
+        color: colorBase.clone().offsetHSL(Math.random() * 0.1 - 0.05, 0, Math.random() * 0.2),
+        transparent: true,
+        opacity: 0.8,
+      });
+      const mesh = new Mesh(geo, mat);
+      mesh.position.copy(position);
+      this.burstGroup.add(mesh);
+
+      const speed = 2 + Math.random() * 3;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.random() * Math.PI;
+      this.burstParticles.push({
+        mesh,
+        velocity: new Vector3(
+          Math.sin(phi) * Math.cos(theta) * speed,
+          Math.sin(phi) * Math.sin(theta) * speed,
+          Math.cos(phi) * speed,
+        ),
+        life: 1.0 + Math.random() * 0.5,
+        maxLife: 1.0 + Math.random() * 0.5,
+      });
+    }
+  }
+
   private completeConstellation() {
     gameState.constellationsCompleted++;
     gameState.lifetimeConstellations++;
@@ -515,6 +620,11 @@ export class GameSystem extends createSystem({}) {
     for (const cl of this.constellationLines) {
       (cl.line.material as LineBasicMaterial).opacity = 1.0;
       (cl.line.material as LineBasicMaterial).color.set(0x00ffaa);
+    }
+
+    // Burst all stars with celebration particles
+    for (const star of this.targetStars) {
+      this.spawnBurst(star.worldPos, 10, new Color(0.2, 1.0, 0.5));
     }
 
     if (gameState.waveConstellations >= gameState.waveTarget) {
@@ -605,5 +715,70 @@ export class GameSystem extends createSystem({}) {
       this.handleStarSelection();
     }
     this.lastSelectAction = selectDown;
+
+    // Update crosshair position based on camera look direction
+    this.updateCrosshair();
+
+    // Update score popups
+    for (let i = this.scorePopups.length - 1; i >= 0; i--) {
+      const sp = this.scorePopups[i];
+      sp.life -= delta;
+      sp.mesh.position.add(sp.velocity.clone().multiplyScalar(delta));
+      sp.velocity.y -= delta * 2; // gravity
+      (sp.mesh.material as MeshBasicMaterial).opacity = Math.max(0, sp.life / 1.2);
+      sp.mesh.scale.setScalar(0.5 + (1 - sp.life / 1.2) * 0.5);
+
+      if (sp.life <= 0) {
+        this.popupGroup.remove(sp.mesh);
+        sp.mesh.geometry.dispose();
+        (sp.mesh.material as MeshBasicMaterial).dispose();
+        this.scorePopups.splice(i, 1);
+      }
+    }
+
+    // Update burst particles
+    for (let i = this.burstParticles.length - 1; i >= 0; i--) {
+      const bp = this.burstParticles[i];
+      bp.life -= delta;
+      bp.mesh.position.add(bp.velocity.clone().multiplyScalar(delta));
+      bp.velocity.multiplyScalar(0.96); // drag
+      const ratio = bp.life / bp.maxLife;
+      (bp.mesh.material as MeshBasicMaterial).opacity = ratio * 0.8;
+      bp.mesh.scale.setScalar(ratio);
+
+      if (bp.life <= 0) {
+        this.burstGroup.remove(bp.mesh);
+        bp.mesh.geometry.dispose();
+        (bp.mesh.material as MeshBasicMaterial).dispose();
+        this.burstParticles.splice(i, 1);
+      }
+    }
+  }
+
+  private updateCrosshair() {
+    const cam = this.camera;
+    const dir = new Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
+    const aimPos = cam.position.clone().add(dir.multiplyScalar(15));
+    this.crosshairMesh.position.copy(aimPos);
+    this.crosshairGlow.position.copy(aimPos);
+
+    // Check if pointing at a target star
+    this.raycaster.set(cam.position, new Vector3(0, 0, -1).applyQuaternion(cam.quaternion));
+    const meshes = this.targetStars.filter(s => !s.isSelected).map(s => s.mesh);
+    const intersects = this.raycaster.intersectObjects(meshes, false);
+
+    if (intersects.length > 0 && gameState.state === 'playing') {
+      (this.crosshairMesh.material as MeshBasicMaterial).opacity = 0.7;
+      (this.crosshairMesh.material as MeshBasicMaterial).color.set(0xffdd44);
+      (this.crosshairGlow.material as MeshBasicMaterial).opacity = 0.3;
+      this.crosshairMesh.scale.setScalar(1.5);
+      this.pointingAtStar = true;
+    } else {
+      (this.crosshairMesh.material as MeshBasicMaterial).opacity = gameState.state === 'playing' ? 0.3 : 0;
+      (this.crosshairMesh.material as MeshBasicMaterial).color.set(0x44aaff);
+      (this.crosshairGlow.material as MeshBasicMaterial).opacity = 0;
+      this.crosshairMesh.scale.setScalar(1.0);
+      this.pointingAtStar = false;
+    }
   }
 }

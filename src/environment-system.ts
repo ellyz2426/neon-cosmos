@@ -59,17 +59,33 @@ export class EnvironmentSystem extends createSystem({}) {
     platform.receiveShadow = true;
     this.envGroup.add(platform);
 
-    for (let i = 1; i <= 3; i++) {
-      const ringGeo = new TorusGeometry(i * 1.5, 0.02, 8, 64);
+    // Star chart circles on platform
+    for (let i = 1; i <= 4; i++) {
+      const ringGeo = new TorusGeometry(i * 1.2, 0.015, 8, 64);
       const ringMat = new MeshBasicMaterial({
-        color: new Color(0.1, 0.3, 0.6),
+        color: new Color(0.08, 0.2, 0.5),
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.35,
       });
       const ring = new Mesh(ringGeo, ringMat);
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.01;
       this.envGroup.add(ring);
+    }
+
+    // Radial lines on platform (like a star chart)
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2;
+      const lineGeo = new BoxGeometry(0.01, 0.005, 4.5);
+      const lineMat = new MeshBasicMaterial({
+        color: new Color(0.06, 0.15, 0.4),
+        transparent: true,
+        opacity: 0.25,
+      });
+      const lineMesh = new Mesh(lineGeo, lineMat);
+      lineMesh.position.set(0, 0.005, 0);
+      lineMesh.rotation.y = angle;
+      this.envGroup.add(lineMesh);
     }
 
     const edgeGeo = new TorusGeometry(5.1, 0.05, 8, 64);
