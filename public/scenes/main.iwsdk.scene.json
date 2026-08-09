@@ -1,0 +1,76 @@
+{
+  "version": "iwsdk.scene.v1",
+  "units": "meters",
+  "components": {
+    "com.iwsdk.components.DomeGradient": {
+      "sky": [0.01, 0.01, 0.05, 1],
+      "equator": [0.02, 0.02, 0.08, 1],
+      "ground": [0.01, 0.01, 0.03, 1],
+      "intensity": 0.3
+    },
+    "com.iwsdk.components.IBLGradient": {
+      "sky": [0.05, 0.05, 0.15, 1],
+      "equator": [0.03, 0.03, 0.1, 1],
+      "ground": [0.02, 0.02, 0.05, 1],
+      "intensity": 0.5
+    }
+  },
+  "resources": {},
+  "nodes": [
+    {
+      "id": "menu-panel",
+      "name": "Menu Panel",
+      "content": { "type": "asset", "asset": "menu-panel" },
+      "transform": { "position": [0, 1.6, -2.5], "scale": 0.4 },
+      "components": { "RayInteractable": {} }
+    },
+    {
+      "id": "hud-panel",
+      "name": "HUD Panel",
+      "content": { "type": "asset", "asset": "hud-panel" },
+      "transform": { "position": [-1.5, 2.2, -1.5], "rotationDeg": [0, 25, 0], "scale": 0.35 },
+      "components": {
+        "RayInteractable": {},
+        "ScreenSpace": { "top": "10px", "left": "10px", "width": "22vw", "height": "12%" }
+      }
+    },
+    {
+      "id": "order-panel",
+      "name": "Order Panel",
+      "content": { "type": "asset", "asset": "order-panel" },
+      "transform": { "position": [1.5, 2.0, -1.5], "rotationDeg": [0, -25, 0], "scale": 0.35 },
+      "components": {
+        "RayInteractable": {},
+        "ScreenSpace": { "top": "10px", "right": "10px", "width": "22vw", "height": "15%" }
+      }
+    },
+    {
+      "id": "game-over-panel",
+      "name": "Game Over Panel",
+      "content": { "type": "asset", "asset": "game-over-panel" },
+      "transform": { "position": [0, 1.6, -2.5], "scale": 0.4 },
+      "components": { "RayInteractable": {} }
+    },
+    {
+      "id": "settings-panel",
+      "name": "Settings Panel",
+      "content": { "type": "asset", "asset": "settings-panel" },
+      "transform": { "position": [0, 1.6, -2.5], "scale": 0.4 },
+      "components": { "RayInteractable": {} }
+    },
+    {
+      "id": "wave-panel",
+      "name": "Wave Panel",
+      "content": { "type": "asset", "asset": "wave-panel" },
+      "transform": { "position": [0, 1.6, -2.5], "scale": 0.4 },
+      "components": { "RayInteractable": {} }
+    },
+    {
+      "id": "help-panel",
+      "name": "Help Panel",
+      "content": { "type": "asset", "asset": "help-panel" },
+      "transform": { "position": [0, 1.6, -2.5], "scale": 0.4 },
+      "components": { "RayInteractable": {} }
+    }
+  ]
+}

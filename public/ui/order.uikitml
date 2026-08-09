@@ -1,0 +1,52 @@
+<style>
+  .root {
+    flex-direction: column;
+    align-items: center;
+    padding: 16;
+    gap: 8;
+    background-color: rgba(2, 5, 20, 0.88);
+    border-radius: 12;
+    border-color: rgba(50, 100, 200, 0.3);
+    border-width: 1;
+    width: 280;
+  }
+  .title {
+    font-size: 12;
+    color: rgba(100, 140, 180, 1);
+  }
+  .name {
+    font-size: 22;
+    color: rgba(100, 220, 255, 1);
+  }
+  .info {
+    font-size: 12;
+    color: rgba(140, 160, 200, 1);
+  }
+  .points {
+    font-size: 16;
+    color: rgba(255, 200, 50, 1);
+  }
+  .progress {
+    font-size: 14;
+    color: rgba(100, 255, 170, 1);
+  }
+  .wave-progress {
+    font-size: 11;
+    color: rgba(120, 140, 170, 1);
+  }
+  .divider {
+    width: 250;
+    height: 1;
+    background-color: rgba(50, 100, 200, 0.2);
+  }
+</style>
+<Panel class="root">
+  <div class="title">TARGET CONSTELLATION</div>
+  <div class="name" id="constellation-name">ORION</div>
+  <div class="divider"></div>
+  <div class="info" id="star-count">7 stars | 7 connections</div>
+  <div class="points" id="points-value">250 pts</div>
+  <div class="divider"></div>
+  <div class="progress" id="progress">0/7 connected</div>
+  <div class="wave-progress" id="wave-progress">Constellation 1 of 1</div>
+</Panel>

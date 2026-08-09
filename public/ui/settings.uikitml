@@ -1,0 +1,90 @@
+<style>
+  .root {
+    flex-direction: column;
+    align-items: center;
+    padding: 24;
+    gap: 14;
+    background-color: rgba(2, 5, 20, 0.95);
+    border-radius: 14;
+    border-color: rgba(50, 100, 200, 0.4);
+    border-width: 2;
+    width: 380;
+  }
+  .title {
+    font-size: 24;
+    color: rgba(100, 200, 255, 1);
+  }
+  .divider {
+    width: 340;
+    height: 1;
+    background-color: rgba(50, 100, 200, 0.3);
+  }
+  .row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 320;
+  }
+  .label {
+    font-size: 14;
+    color: rgba(120, 150, 190, 1);
+  }
+  .value {
+    font-size: 14;
+    color: rgba(200, 220, 255, 1);
+  }
+  .btn {
+    padding: 12;
+    background-color: rgba(30, 60, 120, 0.5);
+    border-radius: 8;
+    width: 200;
+    align-items: center;
+    cursor: pointer;
+    border-color: rgba(60, 120, 200, 0.3);
+    border-width: 1;
+  }
+  .btn-sm {
+    padding: 10;
+    background-color: rgba(30, 60, 120, 0.4);
+    border-radius: 6;
+    width: 60;
+    align-items: center;
+    cursor: pointer;
+    border-color: rgba(60, 120, 200, 0.2);
+    border-width: 1;
+  }
+  .btn-text {
+    font-size: 16;
+    color: rgba(180, 220, 255, 1);
+  }
+  .btn-text-sm {
+    font-size: 14;
+    color: rgba(180, 220, 255, 1);
+  }
+</style>
+<Panel class="root">
+  <div class="title">SETTINGS</div>
+  <div class="divider"></div>
+  <div class="row">
+    <div class="label">SOUND</div>
+    <div class="btn-sm" id="btn-sound">
+      <div class="btn-text-sm" id="sound-status">ON</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="label">STAR BRIGHTNESS</div>
+    <div class="value" id="brightness-val">100%</div>
+  </div>
+  <div class="row">
+    <div class="btn-sm" id="btn-bright-down">
+      <div class="btn-text-sm">-</div>
+    </div>
+    <div class="btn-sm" id="btn-bright-up">
+      <div class="btn-text-sm">+</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="btn" id="btn-back">
+    <div class="btn-text">BACK</div>
+  </div>
+</Panel>
